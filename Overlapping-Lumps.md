@@ -1,0 +1,5 @@
+When loading a BSP, Lumper will sometimes detect that two lumps (parts of the BSP file) overlap slightly. Essentially this means that in the "header" part of the BSP (which says where in the file each lump is stored) says that the length of one lump runs slightly into the start of the data of the lump stored after it in the file.
+
+We don't know why this happens. So far we've only seen it happen with BSP compiled used CS:S tools, specifically where the `worldlights` lump overlaps the start of the entity lump by a few bytes. In the worst case (surf_ember_sns), the first worldlight overlaps the entity lump by 12 bytes, causing its origin to be set to 75563100792564893992720827154432.0... so slightly wrong. In every other case, the overlap causes the origin to be off a few thousandths of a unit.
+
+As far as we know, this issue will affect maps ingame in that same way it will the data we load into Lumper. Presumably CS:S's `vbsp` has been generating slightly buggy maps for years and no one noticed. Besides us! So this almost certainly doesn't matter, but being neurotic programmer sorts we thought we'd warn people anyway.
